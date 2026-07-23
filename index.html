@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breakdown Poster Film — Kelompok Resbob</title>
+
+<!-- Google Fonts: Oswald (display, kesan sinematik/poster) + Work Sans (body, mudah dibaca) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== BACKGROUND ANIMASI MONOKROM ==================== -->
+  <!-- Layer dekoratif: gradien bergerak halus + noise film grain. Tidak interaktif (aria-hidden). -->
+  <div class="bg-cinema" aria-hidden="true">
+    <div class="bg-cityscape"></div>
+    <div class="bg-gradient"></div>
+    <div class="bg-grain"></div>
+<!-- Layar bioskop + sorot cahaya proyektor -->
+    <div class="bg-screen"></div>
+    <div class="bg-projector-beam"></div>
+
+    <!-- Tirai merah beludru: sekarang animasinya membuka & menutup -->
+    <div class="bg-curtain bg-curtain--left"></div>
+    <div class="bg-curtain bg-curtain--right"></div>
+
+    <div class="bg-gradient"></div>
+    <div class="bg-grain"></div>
+    <div class="bg-sprockets bg-sprockets--left"></div>
+    <div class="bg-sprockets bg-sprockets--right"></div>
+    <div class="bg-papers" aria-hidden="true">
+      <span class="paper-piece p1"></span>
+      <span class="paper-piece p2"></span>
+      <span class="paper-piece p3"></span>
+      <span class="paper-piece p4"></span>
+      <span class="paper-piece p5"></span>
+      <span class="paper-piece p6"></span>
+    </div>
+    <div class="bg-page-fold" aria-hidden="true"></div>
+    <div class="bg-paper-texture" aria-hidden="true"></div>
+
+    <!-- >>> TAMBAHKAN INI PALING BAWAH, SEBELUM TAG PENUTUP </div> <<< -->
+    <div class="bg-curtain bg-curtain--left"></div>
+    <div class="bg-curtain bg-curtain--right"></div>
+    <!-- >>> SAMPAI SINI <<< -->
+  </div>
+
+  <!-- ==================== HEADER & NAVIGASI ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Pojok kiri atas: Logo Sekolah -->
+      <!-- GANTI DI SINI: ganti atribut src dengan path logo sekolah asli, contoh: "assets/logo-sekolah.png" -->
+      <div class="brand">
+        <img
+          src="assets/logotgi.jpg.png"
+          alt="Logo Sekolah"
+          class="brand-logo"
+          id="school-logo"
+        >
+        <div class="brand-text">
+          <span class="brand-title">Breakdown Poster Film</span>
+          <span class="brand-subtitle">Tugas Kelompok</span>
+        </div>
+      </div>
+
+      <!-- Pojok kanan atas: kontrol tema & audio -->
+      <div class="header-controls">
+        <!-- Link menuju proyek desain Canva -->
+        <!-- GANTI DI SINI: ganti href dengan link Canva asli kelompok kamu -->
+        <a href="https://canva.link/3n7feoc99j27rhx"
+           target="_blank" rel="noopener noreferrer"
+           class="canva-link" id="canva-link">
+          <span class="canva-link-icon" aria-hidden="true">🎨</span>
+          <span class="canva-link-text">Buka di Canva</span>
+        </a>
+
+      <!-- Pojok kanan atas: kontrol tema & audio -->
+      <div class="header-controls">
+        <!-- Tombol mute/unmute efek suara UI -->
+        <button id="sound-toggle" class="icon-btn" aria-pressed="false" aria-label="Aktifkan atau matikan efek suara">
+          <span class="icon-sound-on">🔊</span>
+          <span class="icon-sound-off">🔇</span>
+        </button>
+
+        <!-- Tombol Toggle Dark/Light Mode -->
+        <button id="theme-toggle" class="icon-btn theme-btn" aria-pressed="false" aria-label="Ganti mode terang/gelap">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <p class="eyebrow">Studi Visual &amp; Semiotika Poster</p>
+      <h1 class="hero-title">Membaca Poster,<br>Membongkar Cerita.</h1>
+      <p class="hero-desc">
+        Tiga poster film dibedah dari sisi tipografi, komposisi, warna, dan simbol
+        untuk memahami bagaimana satu lembar gambar bisa menjual sebuah cerita utuh.
+      </p>
+    </section>
+
+    <!-- ==================== FILTER / TAB KATEGORI ==================== -->
+    <nav class="filter-bar" aria-label="Filter kategori genre film">
+      <button class="filter-btn is-active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="crime-drama">Drama Kriminal</button>
+      <button class="filter-btn" data-filter="family-drama">Drama Keluarga</button>
+      <button class="filter-btn" data-filter="fantasy-romance">Romantis Fantasi</button>
+    </nav>
+
+    <!-- ==================== DAFTAR PROYEK POSTER FILM ==================== -->
+    <section class="projects" id="projects">
+
+      <!-- ========== PROYEK 1 ========== -->
+      <article class="project-card" data-category="crime-drama" id="proyek-1">
+        <div class="project-grid">
+
+          <!-- Kolom Kiri: Poster -->
+          <div class="poster-col">
+            <div class="poster-frame" tabindex="0" role="button" aria-label="Perbesar poster Catch Me If You Can">
+              <!-- Poster asli hasil riset kelompok. Ganti src jika ingin memakai file lain, ukuran ideal 400x600px -->
+              <img src="assets/poster-1-catch-me-if-you-can.jpg" alt="Poster film Catch Me If You Can" class="poster-img">
+              <div class="poster-glow"></div>
+            </div>
+            <button class="print-btn" data-target="proyek-1">🖨️ Cetak / Simpan Laporan PDF</button>
+          </div>
+
+          <!-- Kolom Kanan: Hasil Riset -->
+          <div class="research-col">
+            <span class="genre-tag">Drama Kriminal / Biografi</span>
+            <!-- GANTI DI SINI: judul film hasil riset -->
+            <h2 class="film-title">Catch Me If You Can</h2>
+
+            <div class="research-block">
+              <h3>Ringkasan Hasil Riset</h3>
+              <!-- GANTI DI SINI: teks ringkasan riset -->
+              <p>Poster film biografi kriminal arahan Steven Spielberg ini (2002) menampilkan dua figur pria
+                 berlari dengan efek motion blur di atas latar putih polos. Sebuah panah biru besar bertuliskan
+                 judul film membelah komposisi secara diagonal, menjadi elemen grafis sekaligus penunjuk arah
+                 kejar-kejaran antara tokoh penipu ulung Frank Abagnale Jr. dan agen FBI yang memburunya.</p>
+            </div>
+
+            <div class="research-block">
+              <h3>Elemen Visual yang Dianalisis</h3>
+              <ul>
+                <!-- GANTI DI SINI: poin-poin elemen visual -->
+                <li>Latar putih kosong (negative space) memusatkan perhatian sepenuhnya pada dua figur yang berlari.</li>
+                <li>Efek motion blur pada kaki & tubuh tokoh menyiratkan kecepatan dan tema "kejar-mengejar".</li>
+                <li>Tipografi lowercase yang playful pada judul mencerminkan nuansa komedi di balik kisah kriminalnya.</li>
+                <li>Bentuk panah biru berfungsi ganda: sebagai elemen desain grafis sekaligus metafora arah pelarian.</li>
+              </ul>
+            </div>
+
+            <div class="research-block">
+              <h3>Kesimpulan</h3>
+              <!-- GANTI DI SINI: kesimpulan riset -->
+              <p>Desain poster berhasil merangkum premis film hanya lewat gerakan dan tipografi, tanpa perlu
+                 menampilkan wajah aktor secara close-up. Pendekatan minimalis ini membuatnya tetap ikonik
+                 dan mudah dikenali lebih dari dua dekade setelah perilisan film.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ========== PROYEK 2 ========== -->
+      <article class="project-card" data-category="family-drama" id="proyek-2">
+        <div class="project-grid project-grid--reverse">
+
+          <div class="poster-col">
+            <div class="poster-frame" tabindex="0" role="button" aria-label="Perbesar poster Perayaan Mati Rasa">
+              <!-- Poster asli hasil riset kelompok. Ganti src jika ingin memakai file lain, ukuran ideal 400x600px -->
+              <img src="assets/poster-2-perayaan-mati-rasaa.jpg" alt="Poster film Perayaan Mati Rasa" class="poster-img">
+              <div class="poster-glow"></div>
+            </div>
+            <button class="print-btn" data-target="proyek-2">🖨️ Cetak / Simpan Laporan PDF</button>
+          </div>
+
+          <div class="research-col">
+            <span class="genre-tag">Drama Keluarga</span>
+            <!-- GANTI DI SINI: judul film hasil riset -->
+            <h2 class="film-title">Perayaan Mati Rasa</h2>
+
+            <div class="research-block">
+              <h3>Ringkasan Hasil Riset</h3>
+              <!-- GANTI DI SINI: teks ringkasan riset -->
+              <p>Film drama keluarga arahan Umay Shahab (tayang 29 Januari 2025) ini mengangkat kisah
+                 dua bersaudara, Ian dan Uta Antono, yang berjarak secara emosional namun harus saling
+                 menguatkan setelah kehilangan orang tua secara mendadak. Poster menampilkan close-up
+                 wajah tokoh utama di tengah, dikelilingi susunan foto grid kecil bergaya kolase yang
+                 memperkenalkan karakter-karakter pendukung cerita.</p>
+            </div>
+
+            <div class="research-block">
+              <h3>Elemen Visual yang Dianalisis</h3>
+              <ul>
+                <!-- GANTI DI SINI: poin-poin elemen visual -->
+                <li>Grading warna biru kelabu pada latar menciptakan suasana muram dan reflektif, sesuai tema kehilangan.</li>
+                <li>Ekspresi wajah datar & tatapan lurus ke kamera merepresentasikan judul "mati rasa" secara literal.</li>
+                <li>Susunan foto grid di sekeliling wajah utama berfungsi memperkenalkan ansambel pemain sekaligus alur cerita keluarga.</li>
+                <li>Tipografi judul dengan jarak antar-huruf lebar memberi kesan tenang namun berat secara emosional.</li>
+              </ul>
+            </div>
+
+            <div class="research-block">
+              <h3>Kesimpulan</h3>
+              <!-- GANTI DI SINI: kesimpulan riset -->
+              <p>Poster secara efektif memvisualisasikan tema utama film — mati rasa akibat duka —
+                 melalui ekspresi wajah dan palet warna dingin, sekaligus memberi konteks bahwa cerita
+                 ini digerakkan oleh dinamika hubungan antaranggota keluarga.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ========== PROYEK 3 ========== -->
+      <article class="project-card" data-category="fantasy-romance" id="proyek-3">
+        <div class="project-grid">
+
+          <div class="poster-col">
+            <div class="poster-frame" tabindex="0" role="button" aria-label="Perbesar poster Sore: Istri dari Masa Depan">
+              <!-- Poster asli hasil riset kelompok. Ganti src jika ingin memakai file lain, ukuran ideal 400x600px -->
+              <img src="assets/poster-3-sore-istri-dari-masa-depan.jpg" alt="Poster film Sore: Istri dari Masa Depan" class="poster-img">
+              <div class="poster-glow"></div>
+            </div>
+            <button class="print-btn" data-target="proyek-3">🖨️ Cetak / Simpan Laporan PDF</button>
+          </div>
+
+          <div class="research-col">
+            <span class="genre-tag">Romantis Fantasi</span>
+            <!-- GANTI DI SINI: judul film hasil riset -->
+            <h2 class="film-title">Sore: Istri dari Masa Depan</h2>
+
+            <div class="research-block">
+              <h3>Ringkasan Hasil Riset</h3>
+              <!-- GANTI DI SINI: teks ringkasan riset -->
+              <p>Film adaptasi dari web series populer ini disutradarai Yandy Laurens (tayang 10 Juli 2025)
+                 dan mengisahkan Jonathan yang didatangi seorang perempuan bernama Sore, yang mengaku
+                 sebagai istrinya dari masa depan. Poster menggunakan tangga spiral sebagai elemen visual
+                 utama, dengan pengulangan sosok Jonathan & Sore di setiap lingkaran tangga yang mengecil
+                 menuju pusat.</p>
+            </div>
+
+            <div class="research-block">
+              <h3>Elemen Visual yang Dianalisis</h3>
+              <ul>
+                <!-- GANTI DI SINI: poin-poin elemen visual -->
+                <li>Tangga spiral melambangkan perulangan waktu (time loop) yang menjadi inti premis cerita.</li>
+                <li>Sudut pandang bird's-eye view menciptakan efek pusaran yang menarik mata menuju titik pusat.</li>
+                <li>Palet warna earthy hangat (cokelat kayu, krem) memberi nuansa hangat & personal, mengimbangi tema fantasi waktu yang berat.</li>
+                <li>Repetisi figur pasangan pada tiap putaran tangga memvisualisasikan siklus hubungan yang terus terulang.</li>
+              </ul>
+            </div>
+
+            <div class="research-block">
+              <h3>Kesimpulan</h3>
+              <!-- GANTI DI SINI: kesimpulan riset -->
+              <p>Konsep tangga spiral menjadi metafora visual yang kuat dan orisinal untuk tema perjalanan
+                 waktu, sekaligus membedakan poster ini dari kebanyakan poster film romantis-fantasi
+                 yang biasanya hanya menampilkan pasangan berhadapan secara konvensional.</p>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ==================== PROFIL ANGGOTA KELOMPOK ==================== -->
+    <section class="team">
+      <h2 class="section-title">Anggota Kelompok</h2>
+      <div class="team-grid">
+
+        <!-- GANTI DI SINI: untuk tiap anggota, ganti src foto & nama.
+             Jika belum ada foto, biarkan saja placeholder inisial di bawah ini akan tampil otomatis. -->
+        <div class="team-card">
+          <img class="team-avatar" src="assets/Foto-profil-anggota-1.jpg" alt="Foto profil Anggota 1" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'team-avatar team-avatar--fallback',textContent:'A1'}))">
+          <h3>Faldan Nur Ikram</h3>
+        </div>
+
+        <div class="team-card">
+          <img class="team-avatar" src="assets/Foto-profil-anggota-2.jpg" alt="Foto profil Anggota 2" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'team-avatar team-avatar--fallback',textContent:'A2'}))">
+          <h3>Jihan Rakhmawati</h3>
+        </div>
+
+        <div class="team-card">
+          <img class="team-avatar" src="assets/Foto-profil-anggota-3.jpg" alt="Foto profil Anggota 3" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'team-avatar team-avatar--fallback',textContent:'A3'}))">
+          <h3>MHD Al Aqif</h3>
+        </div>
+
+        <div class="team-card">
+          <img class="team-avatar" src="assets/Foto-profil-anggota-4.jpg" alt="Foto profil Anggota 4" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'team-avatar team-avatar--fallback',textContent:'A4'}))">
+          <h3>Muhamad Faridz Marwan</h3>
+        </div>
+
+        <div class="team-card">
+          <img class="team-avatar" src="assets/Foto-profil-anggota-5.jpg" alt="Foto profil Anggota 5" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'team-avatar team-avatar--fallback',textContent:'A5'}))">
+          <h3>Muhammad Arham Rabbani</h3>
+        </div>
+
+        <div class="team-card">
+          <img class="team-avatar" src="assets/Foto-profil-anggota-6.jpg" alt="Foto profil Anggota 6" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'team-avatar team-avatar--fallback',textContent:'A6'}))">
+          <h3>Detria Nadira</h3>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Kelompok Breakdown Poster Film — Dibuat dengan ♥️</p>
+  </footer>
+
+  <!-- ==================== MODAL / LIGHTBOX POSTER ==================== -->
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Tampilan penuh poster film">
+      <button class="modal-close" id="modal-close" aria-label="Tutup tampilan poster">✕</button>
+      <div class="modal-content" id="modal-content">
+        <!-- Konten poster akan disalin ke sini secara dinamis oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
